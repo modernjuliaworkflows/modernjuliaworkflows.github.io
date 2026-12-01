@@ -161,25 +161,18 @@ For local coverage analysis, [LocalCoverage.jl](https://github.com/JuliaCI/Local
 ## Style
 
 To make your code easy to read, it is essential to follow a consistent set of guidelines.
-The official [style guide](https://docs.julialang.org/en/v1/manual/style-guide/) is very short, so most people use third party style guides like [BlueStyle](https://github.com/JuliaDiff/BlueStyle), [SciMLStyle](https://github.com/SciML/SciMLStyle), or [YASGuide](https://github.com/jrevels/YASGuide).
+The official [style guide](https://docs.julialang.org/en/v1/manual/style-guide/) is very short, so most people use third party style guides like [BlueStyle](https://github.com/JuliaDiff/BlueStyle), or [SciMLStyle](https://github.com/SciML/SciMLStyle).
 
 ### JuliaFormatter.jl
 
-[JuliaFormatter.jl](https://github.com/domluna/JuliaFormatter.jl) is an automated formatter for Julia files which can help you enforce the style of your choice, being either a predefined style (["default"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/default_style/), ["blue"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/blue_style/), ["sciml"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/sciml_style/), or ["yas"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/yas_style/)) or a customized version of them.
+[JuliaFormatter.jl](https://github.com/domluna/JuliaFormatter.jl) is an automated formatter for Julia files which can help you enforce the style of your choice, being either a predefined style (["default"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/default_style/), ["blue"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/blue_style/), or ["sciml"](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/sciml_style/)) or a customized version of them.
 Just add a file `.JuliaFormatter.toml` at the root of your repository, containing a single line like
 
 ```toml
 style = "blue"
 ```
 
-To override the defaults of the chosen style, you can add additional lines:
-
-```toml
-style = "blue"
-indent = 2
-margin = 100
-remove_extra_newlines = false
-```
+To override the defaults of the chosen style, you can specify [additional formatting options](https://juliaeditorsupport.github.io/JuliaFormatter.jl/stable/formatting_options/#formatting-options).
 
 Then, the package directory will be formatted in the BlueStyle whenever you call
 
@@ -194,7 +187,7 @@ Or you can install it as a command-line application:
 julia -e 'using Pkg; Pkg.Apps.add("JuliaFormatter")'
 
 # Then you can use it to format all files in a directory with multiple threads:
-jlfmt --threads=6 -- --inplace -v src/
+jlfmt --inplace -v src/
 ```
 
 {% <vscode> %}
@@ -211,7 +204,7 @@ You can format code automatically in GitHub pull requests with the [`julia-forma
 
 Another approach, taken by [Runic.jl](https://github.com/fredrikekre/Runic.jl), is not to allow any customization, and format the code with a fixed set of rules (_"A code formatter with rules set in stone."_). It is known for its ease of use and very fast execution.
 
-Run the following to install and run as a command-line application:
+Run the following to install Runic and run it as a command-line application:
 ```bash
 # Install it once as a Julia App:
 julia -e 'using Pkg; Pkg.Apps.add("Runic")'
