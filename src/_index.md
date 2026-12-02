@@ -22,7 +22,7 @@ There are four blog posts of increasing technical difficulty, plus one page of a
 
 1. [Writing your code](/writing/): from zero to a basic script
 2. [Testing your code](/testing/): from a basic script to a tested one
-3. [Sharing your code](/sharing/): from a basic script to a reliable package
+3. [Sharing your code](/sharing/): from a script to an open-source software package
 4. [Optimizing your code](/optimizing/): from a basic script to a light-speed algorithm
 5. [Going further](/further/): other websites to help you dive deeper into the rabbit hole
 
