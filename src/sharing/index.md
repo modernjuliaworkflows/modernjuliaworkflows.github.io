@@ -94,7 +94,7 @@ using MyAwesomePackage
 
 The most useful aspect of PkgTemplates.jl is that it automatically generates workflows for [GitHub Actions](https://docs.github.com/en/actions/quickstart).
 These are stored as YAML files in `.github/workflows`, with a slightly convoluted syntax that you don't need to fully understand.
-For instance, the file `CI.yml` contains instructions that execute the tests of your package (see below) for each pull request, tag or push to the `main` branch.
+For instance, the file `CI.yml` contains instructions that execute the tests of your package (see [Testing your code](/testing/)) for each pull request, tag or push to the `main` branch.
 This is done on a GitHub server and should theoretically cost you money, but your GitHub repository is public, you get an unlimited workflow budget for free.
 
 A variety of workflows and functionalities are available through optional [plugins](https://juliaci.github.io/PkgTemplates.jl/stable/user/#Plugins-1).
