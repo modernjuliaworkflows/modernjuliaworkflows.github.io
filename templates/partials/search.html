@@ -10,12 +10,13 @@
 </dialog>
 {%- set home = get_section(path="_index.md") %}
 {%- set writing = get_page(path="writing/index.md") %}
+{%- set testing = get_page(path="testing/index.md") %}
 {%- set sharing = get_page(path="sharing/index.md") %}
 {%- set optimizing = get_page(path="optimizing/index.md") %}
 {%- set further = get_page(path="further/index.md") %}
 <script>
   window.searchHeadings = [
-  {%- for e in [home, writing, sharing, optimizing, further] %}
+  {%- for e in [home, writing, testing, sharing, optimizing, further] %}
   {%- for a in e.toc %}
   {%- for b in a.children %}
     { "page": {{ e.title | json_encode | safe }}, "title": {{ b.title | json_encode | safe }}, "url": {{ b.permalink | json_encode | safe }} },
