@@ -39,7 +39,7 @@ Pkg.develop(path="MyAwesomePackage")
 
 # Testing your code
 
-In this post, you will learn about tools to check that your code works, and keeps working as it grows.
+In this post, you will learn about tools to check that your code works, keeps working as it grows, and is written well.
 
 <!-- toc -->
 
@@ -72,7 +72,7 @@ To test the arguments provided to the functions within your code (for instance t
 
 At some point, your package may require [test-specific dependencies](https://pkgdocs.julialang.org/v1/creating-packages/#Test-specific-dependencies).
 This often happens when you need to test compatibility with another package, on which you do not depend for the source code itself.
-Or it may simply be due to testing-specific packages like the [code quality](/sharing/#code-quality) checkers we will encounter in the next post.
+Or it may simply be due to testing-specific packages like the [code quality](#code-quality) checkers presented below.
 For interactive testing work, use [TestEnv.jl](https://github.com/JuliaTesting/TestEnv.jl) to activate the full test environment (faster than running `]test` repeatedly).
 
 ## Test frameworks
@@ -108,9 +108,9 @@ For local coverage analysis, [LocalCoverage.jl](https://github.com/JuliaCI/Local
 
 ## Code quality
 
-Of course, there is more to code quality than just formatting.
+Unit tests check what your code does, but some problems only show up when you inspect the package as a whole.
 [Aqua.jl](https://github.com/JuliaTesting/Aqua.jl) provides a set of routines that examine other aspects of your package, from unused dependencies to ambiguous methods.
-It is usually a good idea to include the following in your tests:
+It is usually a good idea to include the following in your tests, with `MyAwesomePackage` replaced by the name of your package:
 
 ```>aqua
 using Aqua, MyAwesomePackage
