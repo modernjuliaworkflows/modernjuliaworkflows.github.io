@@ -80,7 +80,7 @@ For interactive testing work, use [TestEnv.jl](https://github.com/JuliaTesting/T
 {% <vscode> %}
 
 The Julia extension also has its own testing framework, which relies on sprinkling "test items" throughout the code.
-See [TestItemRunner.jl](https://github.com/julia-vscode/TestItemRunner.jl) for indications on how to use them optimally.
+See [TestItemRunner.jl](https://julia-testitems.org/) for indications on how to use them optimally.
 {% </vscode> %}
 
 {% <advanced> %}
