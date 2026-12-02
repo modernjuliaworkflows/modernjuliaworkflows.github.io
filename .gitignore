@@ -5,6 +5,8 @@ public/
 node_modules/
 package-lock.json
 .vscode
+*.cov
+lcov.info
 src/writing/Manifest.toml
 src/sharing/Manifest.toml
 src/optimizing/Manifest.toml

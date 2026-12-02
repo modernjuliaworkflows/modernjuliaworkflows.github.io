@@ -11,6 +11,27 @@
 # could collide on).
 const PAGE_WORKERS = Dict{String, Malt.Worker}()
 
+# Code coverage is a per-process setting, and Malt spawns workers from the bare
+# julia executable without the host's flags. Since code blocks — and with them
+# most of the rendering code — run on a worker, coverage runs would report all
+# of it as untaken unless the host's setting is handed on explicitly.
+function coverage_exeflags()
+    opts = Base.JLOptions()
+    mode = if opts.code_coverage == 1
+        "user"
+    elseif opts.code_coverage == 2
+        "all"
+    elseif opts.code_coverage == 3 && opts.tracked_path != C_NULL
+        # What `Pkg.test(coverage = true)` uses: `--code-coverage=@<pkgdir>`,
+        # which keeps the tracking (and the emitted `.cov` files) inside the
+        # package, rather than following code blocks into their dependencies.
+        "@" * unsafe_string(opts.tracked_path)
+    else
+        return String[]
+    end
+    return ["--code-coverage=" * mode]
+end
+
 # The worker's load path is a static environment stack, fixed at spawn:
 # the page environment first (only if the page directory declares one),
 # then the preprocessor's own environment so the worker can load
@@ -28,6 +49,7 @@ function spawn_page_worker(pagedir::AbstractString)
     host_project === nothing || push!(stack, dirname(host_project))
     push!(stack, "@stdlib")
     w = Malt.Worker(;
+        exeflags = coverage_exeflags(),
         env = [
             "JULIA_LOAD_PATH=" * join(stack, Sys.iswindows() ? ";" : ":"),
             # Keep Pkg from precompiling mid-page; CI precompiles the

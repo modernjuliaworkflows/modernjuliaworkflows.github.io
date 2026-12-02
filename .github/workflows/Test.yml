@@ -1,0 +1,47 @@
+name: Test preprocessor
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'MoJuWoPreprocessor/**'
+      - '.github/workflows/Test.yml'
+  pull_request:
+    paths:
+      - 'MoJuWoPreprocessor/**'
+      - '.github/workflows/Test.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          # The committed MoJuWoPreprocessor Manifest is resolved for 1.12.
+          version: '1.12'
+      - uses: julia-actions/cache@v2
+      - uses: julia-actions/julia-buildpkg@v1
+        with:
+          project: MoJuWoPreprocessor
+      - uses: julia-actions/julia-runtest@v1
+        with:
+          project: MoJuWoPreprocessor
+      - uses: julia-actions/julia-processcoverage@v1
+        with:
+          # The package is not at the repository root, so the default `src` misses it.
+          directories: MoJuWoPreprocessor/src
+      - uses: codecov/codecov-action@v5
+        with:
+          files: lcov.info
+          # Public repositories can upload without a token, but those uploads
+          # are rate-limited and drop out intermittently; see
+          # https://docs.codecov.com/docs/adding-the-codecov-token.
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: true
