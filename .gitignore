@@ -6,5 +6,6 @@ node_modules/
 package-lock.json
 .vscode
 src/writing/Manifest.toml
+src/testing/Manifest.toml
 src/sharing/Manifest.toml
 src/optimizing/Manifest.toml

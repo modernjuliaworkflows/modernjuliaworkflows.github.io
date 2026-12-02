@@ -2,6 +2,41 @@
 title = "Testing your code"
 +++
 
+<!-- Setup -->
+
+```!
+# hideall
+if isdir("MyAwesomePackage")
+    rm("MyAwesomePackage"; recursive=true)
+end
+```
+
+```!pkgtemplates
+#hideall
+using PkgTemplates
+t = Template(dir=pwd(), user="myuser", interactive=false);
+t("MyAwesomePackage")
+```
+
+```!test-compat
+#hideall
+# Aqua's `deps_compat` check (below) demands a compat entry for the Test
+# stdlib, which PkgTemplates does not generate; a real package author
+# should add one just like this.
+using TOML
+project = TOML.parsefile("MyAwesomePackage/Project.toml")
+get!(project, "compat", Dict{String,Any}())["Test"] = "1"
+open("MyAwesomePackage/Project.toml", "w") do io
+    TOML.print(io, project)
+end
+```
+
+```!using-awesome
+#hideall
+using Pkg
+Pkg.develop(path="MyAwesomePackage")
+```
+
 # Testing your code
 
 In this post, you will learn about tools to check that your code works, and keeps working as it grows.
@@ -70,3 +105,43 @@ It is available as a [PkgTemplates.jl plugin](/sharing/#github-actions), but you
 
 For local coverage analysis, [LocalCoverage.jl](https://github.com/JuliaCI/LocalCoverage.jl) provides trivial functions for working with coverage locally without requiring external services.
 {% </advanced> %}
+
+## Code quality
+
+Of course, there is more to code quality than just formatting.
+[Aqua.jl](https://github.com/JuliaTesting/Aqua.jl) provides a set of routines that examine other aspects of your package, from unused dependencies to ambiguous methods.
+It is usually a good idea to include the following in your tests:
+
+```>aqua
+using Aqua, MyAwesomePackage
+Aqua.test_all(MyAwesomePackage)
+```
+
+Meanwhile, [JET.jl](https://github.com/aviatesk/JET.jl) is a complementary tool, similar to a static linter.
+Here we focus on its [error analysis](https://aviatesk.github.io/JET.jl/stable/jetanalysis/), which can detect errors or typos without even running the code by leveraging type inference.
+You can either use it in report mode (with a nice [VS Code display](https://www.julia-vscode.org/docs/stable/userguide/linter/#Runtime-diagnostics)) or in test mode as follows:
+
+```>jet
+using JET, MyAwesomePackage
+JET.report_package(MyAwesomePackage)
+JET.test_package(MyAwesomePackage)
+```
+
+Note that both Aqua.jl and JET.jl might pick up false positives: refer to their respective documentations for ways to make them less sensitive.
+
+Finally, [ExplicitImports.jl](https://github.com/ericphanson/ExplicitImports.jl) can help you get rid of generic imports to specify where each of the names in your package comes from.
+This is a good practice and makes your code more robust to name conflicts between dependencies.
+
+{% <advanced> %}
+
+For additional code quality tools, consider [ReLint.jl](https://github.com/RelationalAI-oss/ReLint.jl), which provides another linter for Julia code with different rules and checks compared to JET.jl.
+{% </advanced> %}
+
+You can also use [pre-commit](https://github.com/pre-commit/pre-commit) to set up hooks that automatically run code quality checks before each commit, ensuring consistent code standards across your project.
+
+<!-- Clean up -->
+
+```!cleanup
+#hideall
+Pkg.rm("MyAwesomePackage")
+```

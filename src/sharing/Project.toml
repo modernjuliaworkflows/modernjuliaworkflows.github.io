@@ -1,5 +1,3 @@
 [deps]
-Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
-JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 JuliaFormatter = "98e50ef6-434e-11e9-1051-2b60c6c9e899"
 PkgTemplates = "14b8a8f1-9102-5b29-a752-f990bacb7fe1"
