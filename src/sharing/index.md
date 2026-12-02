@@ -202,7 +202,7 @@ You can format code automatically in GitHub pull requests with the [`julia-forma
 
 ### Runic.jl
 
-Another approach, taken by [Runic.jl](https://github.com/fredrikekre/Runic.jl), is not to allow any customization, and format the code with a fixed set of rules (_"A code formatter with rules set in stone."_). It is known for its ease of use and very fast execution.
+Another approach, taken by [Runic.jl](https://github.com/fredrikekre/Runic.jl), is not to allow any customization, and format the code with a fixed set of rules (_"A code formatter with rules set in stone."_). It is known for its ease of use and very fast execution, and unlike [JuliaFormatter.jl](https://github.com/domluna/JuliaFormatter.jl), does not automatically break up long lines of code.
 
 Run the following to install Runic and run it as a command-line application:
 ```bash
