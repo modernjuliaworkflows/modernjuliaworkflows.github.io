@@ -380,7 +380,7 @@ Once your code base grows beyond a few scripts, you will want to [create a packa
 The first advantage is that you don't need to specify the path of every file: `using MyPackage: myfunc` is enough to get access to the names you define.
 Furthermore, you can specify versions for your package and its dependencies, making your code easier and safer to reuse.
 
-To create a new package locally, one easy way is to use `]generate`. We will discuss more sophisticated workflows, including a graphical tool, in the next blog post.
+To create a new package locally, one easy way is to use `]generate`. We will discuss more sophisticated workflows, including a graphical tool, in [Sharing your code](/sharing/).
 
 ```>generate-package
 Pkg.generate("MyPackage");

@@ -6,12 +6,14 @@
     doubles as the hamburger drawer (see js/ui.js). -#}
 {%- set home = get_section(path="_index.md") %}
 {%- set writing = get_page(path="writing/index.md") %}
+{%- set testing = get_page(path="testing/index.md") %}
 {%- set sharing = get_page(path="sharing/index.md") %}
 {%- set optimizing = get_page(path="optimizing/index.md") %}
 {%- set further = get_page(path="further/index.md") %}
 {%- set entries = [
   {"label": "Home", "url": "/", "toc": home.toc},
   {"label": "Writing", "url": "/writing/", "toc": writing.toc},
+  {"label": "Testing", "url": "/testing/", "toc": testing.toc},
   {"label": "Sharing", "url": "/sharing/", "toc": sharing.toc},
   {"label": "Optimizing", "url": "/optimizing/", "toc": optimizing.toc},
   {"label": "Going further", "url": "/further/", "toc": further.toc},

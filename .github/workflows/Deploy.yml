@@ -28,7 +28,7 @@ jobs:
         run: julia --project=MoJuWoPreprocessor -e 'using Pkg; Pkg.instantiate()'
       - name: Set git user config
         # PkgTemplates reads user.name/user.email from the global git config
-        # when the sharing page generates its demo package.
+        # when the testing and sharing pages generate their demo packages.
         run: |
           git config --global user.name "myusername"
           git config --global user.email "myusername@modernjuliaworkflows.github"
