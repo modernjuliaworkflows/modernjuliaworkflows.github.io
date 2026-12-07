@@ -43,9 +43,10 @@ In this post, you will learn about tools to check that your code works and is wr
 
 <!-- toc -->
 
-## Unit testing
+## Writing tests
 
-The purpose of the `test` subfolder in a project is [unit testing](https://docs.julialang.org/en/v1/stdlib/Test/): automatically checking that your code behaves the way you want it to.
+The purpose of the `test` subfolder in a project is testing: automatically checking that your code behaves the way you want it to.
+Julia has a [standard library](https://docs.julialang.org/en/v1/stdlib/Test/) that provides all ingredients for writing such test scripts. 
 For instance, if you write your own square root function, you may want to test that it gives the correct results for positive numbers, and errors for negative numbers.
 
 ```>sqrt
@@ -60,6 +61,7 @@ end;
 ```
 
 Such tests belong in `test/runtests.jl`, and they are executed with the `]test` command (in the REPL's Pkg mode).
+If `test/runtests.jl` grows too long, then it is advised to split it into multiple files and include them in `test/runtests.jl` instead.
 Unit testing may seem rather naive, or even superfluous, but as your code grows more complex, it becomes easier to break something without noticing.
 Testing each part separately will increase the reliability of the software you write.
 
@@ -74,21 +76,26 @@ This often happens when you need to test compatibility with another package, on 
 Or it may simply be due to testing-specific packages like the [code quality](#code-quality) checkers presented below.
 For interactive testing work, use [TestEnv.jl](https://github.com/JuliaTesting/TestEnv.jl) to activate the full test environment (faster than running `]test` repeatedly).
 
-## Test frameworks
+## Test frameworks and tools
 
-{% <vscode> %}
-The Julia extension also has its own testing framework, which relies on sprinkling "test items" throughout the code.
-See [TestItemRunner.jl](https://julia-testitems.org/) for indications on how to use them optimally.
-{% </vscode> %}
+While the standard library is sufficient for extensive testing of your code, there are numerous libraries that extend its feature set.
+[Test Items framework](https://julia-testitems.org/) is a superset of the standard library that makes testing workflow feel more like the established unit test frameworks of other languages:
+
+- The test units (blocks prefixed with `@testitem` macro) are enforced to be independently scoped that makes testing more robust,
+- these test items can be executed in parallel,
+- it is possible to run only a filtered subset of the test suite, and
+- it integrates with VS Code's Julia plugin.
+
+It also has not-yet-released REPL and command line runners with rich controls, and an MCP server implementation for agentic work.
 
 {% <advanced> %}
 If you want to have more control over your tests, you can try
 
-* [ReferenceTests.jl](https://github.com/JuliaTesting/ReferenceTests.jl) to compare function outputs with reference files.
-* [ReTest.jl](https://github.com/JuliaTesting/ReTest.jl) to define tests next to the source code and control their execution.
-* [TestSetExtensions.jl](https://github.com/ssfrr/TestSetExtensions.jl) to make test set outputs more readable.
-* [TestReadme.jl](https://github.com/thchr/TestReadme.jl) to test whatever code samples are in your README.
-* [ReTestItems.jl](https://github.com/JuliaTesting/ReTestItems.jl) for an alternative take on VS Code's test item framework.
+* [ReferenceTests.jl](https://github.com/JuliaTesting/ReferenceTests.jl) to compare outputs (text, data, images) against stored reference files, which are created on the first run.
+* [ReTest.jl](https://github.com/JuliaTesting/ReTest.jl) to define testsets in your source files, select them with a regex and run them in parallel.
+* [TestSetExtensions.jl](https://github.com/ssfrr/TestSetExtensions.jl) for a custom testset type that shows progress dots and diffs of failed comparisons.
+* [TestReadme.jl](https://github.com/thchr/TestReadme.jl) to turn REPL-style examples (`julia>` input with output) in your README into tests.
+* [ReTestItems.jl](https://github.com/JuliaTesting/ReTestItems.jl), a separate test item framework whose `@testitem` syntax is an almost drop-in replacement for TestItems.jl and which also runs items in parallel on several worker processes.
 {% </advanced> %}
 
 ## Code coverage
