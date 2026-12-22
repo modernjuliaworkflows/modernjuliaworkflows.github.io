@@ -45,7 +45,7 @@ In this post, you will learn about tools to check that your code works and is wr
 
 ## Writing tests
 
-The purpose of the `test` subfolder in a project is *unit testing*: automatically checking that your code behaves the way you want it to.
+The purpose of the `test` subfolder in a project is to automatically check that your code behaves the way you want it to.
 Julia's [Test](https://docs.julialang.org/en/v1/stdlib/Test/) standard library provides all ingredients for writing such tests.
 For instance, if you write your own square root function, you may want to test that it gives the correct results for positive numbers, and errors for negative numbers.
 
@@ -86,8 +86,6 @@ The [Test Items](https://julia-testitems.org/) framework extends the Test standa
 - filtered execution of subsets of the test suite
 - integration with the Julia VS Code plugin
 
-Its prerelease version also includes REPL and command line runners with rich controls, and an MCP server implementation for agentic work.
-
 {% <advanced> %}
 If you want to have more control over your tests, you can try
 
@@ -95,7 +93,7 @@ If you want to have more control over your tests, you can try
 * [ReTest.jl](https://github.com/JuliaTesting/ReTest.jl) to define testsets in your source files, select them with a regex and run them in parallel.
 * [TestSetExtensions.jl](https://github.com/ssfrr/TestSetExtensions.jl) to make test set outputs more readable.
 * [TestReadme.jl](https://github.com/thchr/TestReadme.jl) to turn REPL-style examples in your README into tests.
-* [ReTestItems.jl](https://github.com/JuliaTesting/ReTestItems.jl) for an alternative take on the Test Items framework described above.
+* [ReTestItems.jl](https://github.com/JuliaTesting/ReTestItems.jl) for an alternative take on the goals of the Test Items framework described above.
 {% </advanced> %}
 
 ## Code coverage
