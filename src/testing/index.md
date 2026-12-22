@@ -45,8 +45,8 @@ In this post, you will learn about tools to check that your code works and is wr
 
 ## Writing tests
 
-The purpose of the `test` subfolder in a project is testing: automatically checking that your code behaves the way you want it to.
-Julia has a [standard library](https://docs.julialang.org/en/v1/stdlib/Test/) that provides all ingredients for writing such test scripts. 
+The purpose of the `test` subfolder in a project is *unit testing*: automatically checking that your code behaves the way you want it to.
+Julia's [Test](https://docs.julialang.org/en/v1/stdlib/Test/) standard library provides all ingredients for writing such tests.
 For instance, if you write your own square root function, you may want to test that it gives the correct results for positive numbers, and errors for negative numbers.
 
 ```>sqrt
@@ -79,23 +79,23 @@ For interactive testing work, use [TestEnv.jl](https://github.com/JuliaTesting/T
 ## Test frameworks and tools
 
 While the standard library is sufficient for extensive testing of your code, there are numerous libraries that extend its feature set.
-[Test Items framework](https://julia-testitems.org/) is a superset of the standard library that makes testing workflow feel more like the established unit test frameworks of other languages:
+The [Test Items](https://julia-testitems.org/) framework extends the Test standard library with features including:
 
-- The test units (blocks prefixed with `@testitem` macro) are enforced to be independently scoped that makes testing more robust,
-- these test items can be executed in parallel,
-- it is possible to run only a filtered subset of the test suite, and
-- it integrates with VS Code's Julia plugin.
+- independently scoped test units (blocks prefixed with the `@testitem` macro) that make testing more robust
+- parallel execution of these test items
+- filtered execution of subsets of the test suite
+- integration with the Julia VS Code plugin
 
-It also has not-yet-released REPL and command line runners with rich controls, and an MCP server implementation for agentic work.
+Its prerelease version also includes REPL and command line runners with rich controls, and an MCP server implementation for agentic work.
 
 {% <advanced> %}
 If you want to have more control over your tests, you can try
 
-* [ReferenceTests.jl](https://github.com/JuliaTesting/ReferenceTests.jl) to compare outputs (text, data, images) against stored reference files, which are created on the first run.
+* [ReferenceTests.jl](https://github.com/JuliaTesting/ReferenceTests.jl) to compare function outputs against reference files, including text, images and data.
 * [ReTest.jl](https://github.com/JuliaTesting/ReTest.jl) to define testsets in your source files, select them with a regex and run them in parallel.
-* [TestSetExtensions.jl](https://github.com/ssfrr/TestSetExtensions.jl) for a custom testset type that shows progress dots and diffs of failed comparisons.
-* [TestReadme.jl](https://github.com/thchr/TestReadme.jl) to turn REPL-style examples (`julia>` input with output) in your README into tests.
-* [ReTestItems.jl](https://github.com/JuliaTesting/ReTestItems.jl), a separate test item framework whose `@testitem` syntax is an almost drop-in replacement for TestItems.jl and which also runs items in parallel on several worker processes.
+* [TestSetExtensions.jl](https://github.com/ssfrr/TestSetExtensions.jl) to make test set outputs more readable.
+* [TestReadme.jl](https://github.com/thchr/TestReadme.jl) to turn REPL-style examples in your README into tests.
+* [ReTestItems.jl](https://github.com/JuliaTesting/ReTestItems.jl) for an alternative take on the Test Items framework described above.
 {% </advanced> %}
 
 ## Code coverage
