@@ -8,6 +8,10 @@
 {# css/site.css (.admonition); each type maps to one of the four Julia brand #}
 {# colors. The title is marked data-pagefind-ignore so searching for e.g.    #}
 {# "advanced" doesn't return every box.                                      #}
+{#                                                                           #}
+{# The advanced and vscode boxes are foldable: a native <details> element    #}
+{# with the title on its own line as the <summary>. The `open` attribute is  #}
+{# the fallback without JavaScript, partials/box_toggles.html sets the state.#}
 
 {% component admonition(class, title, content) %}
 <div class="admonition {{ class }}">
@@ -19,16 +23,27 @@
 </div>
 {% endcomponent admonition %}
 
+{% component foldable_admonition(class, title, content) %}
+<details class="admonition {{ class }}" open>
+<summary class="admonition-title" data-pagefind-ignore>{{ title }}</summary>
+<div class="admonition-body">
+
+{{ content | trim | safe }}
+
+</div>
+</details>
+{% endcomponent foldable_admonition %}
+
 {% component tldr() %}
 {{<admonition class="tldr" title="TL;DR" content={body}/>}}
 {% endcomponent tldr %}
 
 {% component advanced() %}
-{{<admonition class="advanced" title="Advanced" content={body}/>}}
+{{<foldable_admonition class="advanced" title="Advanced" content={body}/>}}
 {% endcomponent advanced %}
 
 {% component vscode() %}
-{{<admonition class="vscode" title="VS Code" content={body}/>}}
+{{<foldable_admonition class="vscode" title="VS Code" content={body}/>}}
 {% endcomponent vscode %}
 
 {% component note() %}

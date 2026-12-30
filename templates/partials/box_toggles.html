@@ -1,0 +1,41 @@
+{#- Behavior of the sidebar buttons that fold or unfold every box of one type.
+    A button's `data-box` is the class of the boxes it controls. Boxes are
+    shown unless the reader hid their type. That choice is saved and holds on
+    every page, while boxes folded by hand are not remembered. Must be included
+    after both the sidebar and the article. The script is inline to fold the
+    boxes as early as possible, though a slow connection can paint them first. -#}
+<script>
+  (function () {
+    var toggles = document.querySelectorAll("[data-box]");
+
+    function show(toggle, shown) {
+      toggle.dataset.shown = shown;
+      document.querySelectorAll("details." + toggle.dataset.box).forEach(function (box) {
+        box.open = shown;
+      });
+    }
+
+    function restore() {
+      toggles.forEach(function (toggle) {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("show-" + toggle.dataset.box);
+        } catch (e) {}
+        var shown = saved !== "false";
+        if (toggle.dataset.shown !== String(shown)) show(toggle, shown);
+      });
+    }
+
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener("click", function () {
+        var shown = toggle.dataset.shown !== "true";
+        show(toggle, shown);
+        try {
+          localStorage.setItem("show-" + toggle.dataset.box, shown);
+        } catch (e) {}
+      });
+    });
+    window.addEventListener("pageshow", restore);
+    restore();
+  })();
+</script>
