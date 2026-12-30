@@ -1,0 +1,54 @@
+{#- Behavior of the sidebar pills that fold or unfold every box of one type.
+    A pill's `data-box` is the class of the boxes it controls. The choice is
+    saved per type and holds on every page, while boxes folded by hand are not
+    remembered. Must be included after both the sidebar and the article: the
+    script is inline so that it runs before the boxes are first painted. -#}
+<script>
+  (function () {
+    var toggles = document.querySelectorAll("[data-box]");
+
+    function savedShown(type) {
+      try {
+        return localStorage.getItem("show-" + type) !== "false";
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function saveShown(type, shown) {
+      try {
+        localStorage.setItem("show-" + type, shown);
+      } catch (e) {}
+    }
+
+    function isShown(toggle) {
+      return toggle.getAttribute("aria-pressed") === "true";
+    }
+
+    function setShown(toggle, shown) {
+      toggle.setAttribute("aria-pressed", shown);
+      document.querySelectorAll("details." + toggle.dataset.box).forEach(function (box) {
+        box.open = shown;
+      });
+    }
+
+    function applySaved() {
+      toggles.forEach(function (toggle) {
+        var shown = savedShown(toggle.dataset.box);
+        if (shown !== isShown(toggle)) setShown(toggle, shown);
+      });
+    }
+
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener("click", function () {
+        var shown = !isShown(toggle);
+        setShown(toggle, shown);
+        saveShown(toggle.dataset.box, shown);
+      });
+    });
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) applySaved();
+    });
+    applySaved();
+  })();
+</script>

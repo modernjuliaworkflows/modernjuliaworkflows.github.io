@@ -77,6 +77,7 @@ Two conventions replace explicit setup code:
 
 Callout boxes use the components defined in [`templates/components.html`](templates/components.html): `tldr`, `advanced`, `vscode`, and `note`.
 Each maps to one of the four Julia brand colors.
+Readers can fold the `advanced` and `vscode` boxes, which are open by default, one at a time or all at once from the sidebar.
 The body is regular Markdown:
 
 ```markdown

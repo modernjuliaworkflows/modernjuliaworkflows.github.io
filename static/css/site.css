@@ -319,7 +319,7 @@ kbd {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  margin: 0.25rem 0 1.25rem;
+  margin: 0.25rem 0 0.75rem;
   padding: 0.35rem 0.6rem;
   font: inherit;
   color: var(--text-muted);
@@ -337,6 +337,37 @@ kbd {
 
 .search-open kbd {
   margin-left: auto;
+}
+
+/* Pills that fold or unfold every box of one type, in the box's accent */
+
+.box-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.box-toggle {
+  padding: 0.1rem 0.6rem;
+  font: inherit;
+  color: var(--text-muted);
+  background: none;
+  border: 1px dashed var(--border-strong);
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.box-toggle:hover {
+  border-color: var(--adm);
+}
+
+.box-toggle[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--adm) var(--adm-ink-mix), var(--adm-ink));
+  background-color: color-mix(in srgb, var(--adm) var(--adm-tint), transparent);
+  border: 1px solid color-mix(in srgb, var(--adm) 45%, transparent);
 }
 
 /* Navigation: page links, with the active page's sections below it */
@@ -466,7 +497,8 @@ kbd {
 }
 
 /* ------------------------------------------------------------------
-    Admonitions: light wash of the accent, title inline with the body
+    Admonitions: light wash of the accent, title inline with the body,
+    or on its own line as the <summary> of a foldable box
 ------------------------------------------------------------------ */
 
 .admonition {
@@ -483,6 +515,40 @@ kbd {
 .admonition-title {
   color: color-mix(in srgb, var(--adm) var(--adm-ink-mix), var(--adm-ink));
   font-weight: bold;
+}
+
+summary.admonition-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -0.75rem -1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+summary.admonition-title::-webkit-details-marker {
+  display: none;
+}
+
+summary.admonition-title::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.2em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.admonition[open] > summary.admonition-title::after {
+  transform: rotate(45deg);
+}
+
+.admonition[open] > summary.admonition-title {
+  margin-bottom: -0.25rem;
 }
 
 /* The box's own padding provides the spacing the outer margins would. */

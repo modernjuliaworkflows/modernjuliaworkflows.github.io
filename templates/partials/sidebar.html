@@ -34,6 +34,11 @@
       <span>Search</span>
       <kbd>/</kbd>
     </button>
+    <div class="box-toggles" role="group" aria-label="Show boxes">
+      <span>Show</span>
+      <button class="box-toggle advanced" type="button" data-box="advanced" aria-pressed="true">Advanced</button>
+      <button class="box-toggle vscode" type="button" data-box="vscode" aria-pressed="true">VS Code</button>
+    </div>
     <nav class="sidebar-nav">
       {%- for e in entries %}
       {%- set active = "active" if current_path is defined and current_path == e.url else "" %}
