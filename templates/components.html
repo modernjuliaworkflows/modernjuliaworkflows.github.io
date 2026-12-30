@@ -9,8 +9,9 @@
 {# colors. The title is marked data-pagefind-ignore so searching for e.g.    #}
 {# "advanced" doesn't return every box.                                      #}
 {#                                                                           #}
-{# The advanced and vscode boxes are foldable: a native <details> element,   #}
-{# open by default, with the title on its own line as the <summary>.         #}
+{# The advanced and vscode boxes are foldable: a native <details> element    #}
+{# with the title on its own line as the <summary>. The `open` attribute is  #}
+{# the fallback without JavaScript, partials/box_toggles.html sets the state.#}
 
 {% component admonition(class, title, content) %}
 <div class="admonition {{ class }}">

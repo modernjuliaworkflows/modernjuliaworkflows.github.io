@@ -397,8 +397,6 @@ kbd {
   margin-top: 1.5rem;
 }
 
-/* Buttons that fold or unfold every box of one type */
-
 .box-toggles {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -416,6 +414,10 @@ kbd {
   border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
+}
+
+.box-toggle:not([data-shown]) {
+  visibility: hidden;
 }
 
 .box-toggle::before {
@@ -511,9 +513,7 @@ kbd {
 ------------------------------------------------------------------ */
 
 .admonition {
-  --adm-pad: 0.5rem;
   margin: 1.5rem 0 1rem;
-  padding: var(--adm-pad) 1rem;
   font-size: 1rem;
   border: 1px solid color-mix(in srgb, var(--adm) 45%, transparent);
   background-color: color-mix(in srgb, var(--adm) var(--adm-tint), transparent);
@@ -527,11 +527,17 @@ kbd {
   font-weight: bold;
 }
 
-/* Foldable boxes: padded like the others, but on the summary and body so that
-   the whole title bar is clickable */
+.admonition-body,
+summary.admonition-title {
+  padding: 0.5rem 1rem;
+}
+
+details > .admonition-body {
+  padding-top: 0;
+}
+
 details.admonition {
   margin: 1rem 0;
-  padding: 0;
 }
 
 details.admonition + details.admonition {
@@ -541,8 +547,6 @@ details.admonition + details.admonition {
 summary.admonition-title {
   display: flex;
   justify-content: space-between;
-  padding: var(--adm-pad) 1rem;
-  border-radius: 8px;
   cursor: pointer;
   user-select: none;
 }
@@ -553,14 +557,12 @@ summary.admonition-title::-webkit-details-marker {
 
 summary.admonition-title::after {
   content: "+";
+  content: "+" / "";
 }
 
 details[open] > summary.admonition-title::after {
   content: "−";
-}
-
-details > .admonition-body {
-  padding: 0 1rem var(--adm-pad);
+  content: "−" / "";
 }
 
 /* The box's own padding provides the spacing the outer margins would. */
