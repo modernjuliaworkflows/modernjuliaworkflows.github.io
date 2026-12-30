@@ -136,6 +136,49 @@ pre.code-output.ansi {
   color: var(--code-text);
 }
 
+.code-block {
+  position: relative;
+  margin: 0.8rem 0;
+}
+
+.code-block > pre {
+  margin: 0;
+}
+
+.copy-button {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  padding: 0.2rem 0.5rem 0.1rem;
+  font: 700 0.7rem/1.45 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--chip-text);
+  background-color: var(--chip-bg);
+  border: 0;
+  border-radius: 0 9px 0 10px;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.copy-button:hover {
+  color: var(--text-strong);
+}
+
+.code-block:hover > .copy-button,
+.copy-button:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .code-block > pre {
+    padding-top: 2.4em;
+  }
+
+  .copy-button {
+    opacity: 1;
+  }
+}
+
 /* ------------------------------------------------------------------
     Language label chips
 ------------------------------------------------------------------ */
