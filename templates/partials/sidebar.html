@@ -34,11 +34,6 @@
       <span>Search</span>
       <kbd>/</kbd>
     </button>
-    <div class="box-toggles" role="group" aria-label="Show boxes">
-      <span>Show</span>
-      <button class="box-toggle advanced" type="button" data-box="advanced" aria-pressed="true">Advanced</button>
-      <button class="box-toggle vscode" type="button" data-box="vscode" aria-pressed="true">VS Code</button>
-    </div>
     <nav class="sidebar-nav">
       {%- for e in entries %}
       {%- set active = "active" if current_path is defined and current_path == e.url else "" %}
@@ -58,6 +53,10 @@
       {%- endfor %}
     </nav>
     <div class="sidebar-foot">
+      <div class="box-toggles">
+        <button class="box-toggle" type="button" data-box="advanced" data-shown="true">Advanced</button>
+        <button class="box-toggle" type="button" data-box="vscode" data-shown="true">VS Code</button>
+      </div>
       <div class="sidebar-foot-icons">
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
           <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"

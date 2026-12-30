@@ -319,7 +319,7 @@ kbd {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  margin: 0.25rem 0 0.75rem;
+  margin: 0.25rem 0 1.25rem;
   padding: 0.35rem 0.6rem;
   font: inherit;
   color: var(--text-muted);
@@ -337,37 +337,6 @@ kbd {
 
 .search-open kbd {
   margin-left: auto;
-}
-
-/* Pills that fold or unfold every box of one type, in the box's accent */
-
-.box-toggles {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.box-toggle {
-  padding: 0.1rem 0.6rem;
-  font: inherit;
-  color: var(--text-muted);
-  background: none;
-  border: 1px dashed var(--border-strong);
-  border-radius: 1rem;
-  cursor: pointer;
-}
-
-.box-toggle:hover {
-  border-color: var(--adm);
-}
-
-.box-toggle[aria-pressed="true"] {
-  color: color-mix(in srgb, var(--adm) var(--adm-ink-mix), var(--adm-ink));
-  background-color: color-mix(in srgb, var(--adm) var(--adm-tint), transparent);
-  border: 1px solid color-mix(in srgb, var(--adm) 45%, transparent);
 }
 
 /* Navigation: page links, with the active page's sections below it */
@@ -422,10 +391,50 @@ kbd {
   color: var(--link);
 }
 
-/* Footer: theme toggle, GitHub, license */
+/* Footer: box toggles, theme toggle, GitHub, license */
 
 .sidebar-foot {
   margin-top: 1.5rem;
+}
+
+/* Buttons that fold or unfold every box of one type */
+
+.box-toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.box-toggle {
+  padding: 0.15rem 0;
+  font: inherit;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.box-toggle::before {
+  content: "Show ";
+}
+
+.box-toggle[data-shown="true"] {
+  color: var(--text-strong);
+  background-color: var(--border);
+}
+
+.box-toggle[data-shown="true"]::before {
+  content: "Hide ";
+}
+
+.box-toggle:hover,
+.box-toggle:focus {
+  color: var(--text-strong);
+  border-color: var(--border-strong);
 }
 
 .sidebar-foot-icons {
@@ -502,8 +511,9 @@ kbd {
 ------------------------------------------------------------------ */
 
 .admonition {
+  --adm-pad: 0.5rem;
   margin: 1.5rem 0 1rem;
-  padding: 0.75rem 1rem;
+  padding: var(--adm-pad) 1rem;
   font-size: 1rem;
   border: 1px solid color-mix(in srgb, var(--adm) 45%, transparent);
   background-color: color-mix(in srgb, var(--adm) var(--adm-tint), transparent);
@@ -517,12 +527,21 @@ kbd {
   font-weight: bold;
 }
 
+/* Foldable boxes: padded like the others, but on the summary and body so that
+   the whole title bar is clickable */
+details.admonition {
+  margin: 1rem 0;
+  padding: 0;
+}
+
+details.admonition + details.admonition {
+  margin-top: -0.5rem;
+}
+
 summary.admonition-title {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin: -0.75rem -1rem;
-  padding: 0.75rem 1rem;
+  padding: var(--adm-pad) 1rem;
   border-radius: 8px;
   cursor: pointer;
   user-select: none;
@@ -533,22 +552,15 @@ summary.admonition-title::-webkit-details-marker {
 }
 
 summary.admonition-title::after {
-  content: "";
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.2em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.15s ease;
+  content: "+";
 }
 
-.admonition[open] > summary.admonition-title::after {
-  transform: rotate(45deg);
+details[open] > summary.admonition-title::after {
+  content: "−";
 }
 
-.admonition[open] > summary.admonition-title {
-  margin-bottom: -0.25rem;
+details > .admonition-body {
+  padding: 0 1rem var(--adm-pad);
 }
 
 /* The box's own padding provides the spacing the outer margins would. */
